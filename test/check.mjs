@@ -65,6 +65,10 @@ assert.match(client, /--dsw-specific-input-major/)
 assert.match(client, /--dsw-alias-settings-card-fill/)
 assert.match(client, /\/ui-studio\/preferences/)
 assert.match(client, /restoreFromBackup/)
+// Menus and popovers are opaque: a solid fill and no backdrop blur.
+assert.match(client, /--dsw-menu-surface-fill/)
+assert.match(client, /--dsw-menu-backdrop-filter/)
+assert.match(client, /--dsw-specific-menu/)
 
 const host = read('index.js')
 assert.match(host, /const ROUTE = '\/ui-studio\/background'/)

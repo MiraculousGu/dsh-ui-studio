@@ -27,7 +27,7 @@ Captured on Linux with the Web profile (DSH `0.2.2-rc.4`) and a demo wallpaper. 
 | Field | Value |
 | --- | --- |
 | Name | `dsh-ui-studio` (UI studio) |
-| Version | `1.1.1` |
+| Version | `1.1.2` |
 | Author | Tianrun Gu ([@MiraculousGu](https://github.com/MiraculousGu)) |
 | Environment | DeepSeek Harness `0.2.2-rc.3` or newer, tested with the **Desktop** profile (`0.2.2-rc.3`) and a **Web** profile on Linux (`0.2.2-rc.4`); both use the same Web client composition |
 | Features | ① **Glass UI**: translucent app surfaces over a blurred backdrop with a macOS-style default gradient. ② **Transparency** (0–100) and **blur** (0–64 px) as separate sliders. ③ **Background upload**: PNG/JPEG/WebP/GIF/AVIF/APNG, MP4, or WebM. ④ **Six surface palettes** with light/dark values. ⑤ **Palette or custom accent**, contrast-adjusted per mode. ⑥ **Body, code, and terminal type sizes** shared with Settings → General → Appearance. ⑦ **Optional branding**: product name and 1–2 character/emoji mark. ⑧ **Profile-backed persistence** and a two-step reset. |
@@ -49,7 +49,7 @@ The settings panel itself is exempt from **Transparency** and **Blur**: it keeps
 - **Transparency** controls how much of the backdrop shows through. `0%` is opaque; `100%` keeps surfaces at **45% opacity** for readability, not fully transparent.
 - **Blur** is a separate slider (`0–64 px`) for the backdrop and the frosted surfaces. `0 px` keeps the backdrop sharp. The settings panel is excluded.
 - A scrim behind the app reduces extreme contrast.
-- Menus are exempt from **Transparency** and **Blur**: they keep DSH's own translucent surface and backdrop blur.
+- Menus and popovers are **opaque**: a solid palette fill with no backdrop blur, so dropdowns, context menus, and model pickers never smear the wallpaper behind their text.
 - Code and document preview panes keep an opaque fill; preview content never reads through the backdrop.
 - Changed-file diffs and presented documents inside the transcript keep an opaque fill too.
 
@@ -190,7 +190,7 @@ The settings document is read-only for this session: changes apply now but will 
 ## Compatibility and limitations
 
 - Tested with DeepSeek Harness **`0.2.2-rc.3`** (Desktop profile) and **`0.2.2-rc.4`** (Web profile on Linux). It uses the public Client services `slots`, `locale`, `theme`, and `configForms`, and the Host `settings` and `webServer` services. Future DSH changes to those seams may require an update.
-- The theme is intentionally **partial**: main surfaces, layers, sidebar, cards, composer, bubble, and settings cards are glass; menus keep DSH's own glass material; hover cards and toasts remain opaque; some host surfaces may keep the base material.
+- The theme is intentionally **partial**: main surfaces, layers, sidebar, cards, composer, bubble, and settings cards are glass; menus and popovers are opaque and follow the palette; hover cards and toasts remain opaque; some host surfaces may keep the base material.
 - Custom accents are contrast-adjusted; the rendered tone may differ from the picked hex.
 - The settings panel is opaque and keeps the applied palette; it does not follow Transparency or Blur.
 - Workbench panes (code and document previews, files, terminal, browser) keep an opaque fill; they do not follow Transparency or Blur.
@@ -267,7 +267,7 @@ MIT. See [LICENSE](LICENSE).
 | 字段 | 值 |
 | --- | --- |
 | 名称 | `dsh-ui-studio`（UI studio / 界面工作室） |
-| 版本 | `1.1.1` |
+| 版本 | `1.1.2` |
 | 作者 | Tianrun Gu（[@MiraculousGu](https://github.com/MiraculousGu)） |
 | 环境 | DeepSeek Harness `0.2.2-rc.3` 及以上，已在 **Desktop** 配置（`0.2.2-rc.3`）和 Linux 上的 **Web** 配置（`0.2.2-rc.4`）中测试；两者使用同一套 Web 客户端 |
 | 功能 | ① **玻璃界面**：半透明界面叠加模糊背景，内置 macOS 风格渐变。② **透明度**（0–100）与**模糊度**（0–64 px）两个独立滑杆。③ **背景上传**：PNG/JPEG/WebP/GIF/AVIF/APNG、MP4、WebM。④ **六套配色**，含浅色/深色值。⑤ **跟随配色或自定义强调色**，按模式调整对比度。⑥ **正文/代码/终端字号**，与“设置 → 通用 → 外观”同步。⑦ **可选品牌**：产品名称和 1–2 个字符/emoji 标记。⑧ **保存在配置中**，支持两步重置。 |
@@ -289,7 +289,7 @@ MIT. See [LICENSE](LICENSE).
 - **透明度** 控制背景透出的程度。`0%` 为不透明；`100%` 时表面仍保留 **45% 不透明度**，以保证可读性。
 - **模糊度** 是独立滑杆（`0–64 px`），作用于背景与毛玻璃表面；`0 px` 时背景清晰。设置面板不受影响。
 - 背景带有遮罩以降低极端对比。
-- 菜单不受**透明度**与**模糊度**影响：沿用 DSH 自带的半透明材质和背景模糊。
+- 菜单与弹出面板**不透明**：使用纯色填充、不做背景模糊，下拉、右键菜单、模型选择等弹出层不会把背后的壁纸糊进文字里。
 - 代码与文档预览面板保持不透明，预览内容不会透出背景。
 - 聊天区内的文件变更 diff 与已呈现文档卡片同样保持不透明。
 
@@ -422,7 +422,7 @@ DSH 依据配置的 `bundles` 列表加载本插件。在会话运行中移除 b
 ## 兼容性与限制
 
 - 已在 DeepSeek Harness **`0.2.2-rc.3`**（Desktop 配置）和 **`0.2.2-rc.4`**（Linux 上的 Web 配置）中测试。使用公开的 Client 服务 `slots`、`locale`、`theme`、`configForms`，以及 Host 的 `settings`、`webServer` 服务；未来 DSH 若调整这些接口，可能需要更新。
-- 主题是**部分覆盖**：主界面、层级、侧边栏、卡片、输入框、用户气泡和设置卡片为玻璃；菜单沿用 DSH 自带材质；悬浮卡片和通知保持不透明；部分宿主界面可能保留基础材质。
+- 主题是**部分覆盖**：主界面、层级、侧边栏、卡片、输入框、用户气泡和设置卡片为玻璃；菜单与弹出面板不透明并跟随配色；悬浮卡片和通知保持不透明；部分宿主界面可能保留基础材质。
 - 自定义强调色会做对比度调整，实际颜色可能不同于所选十六进制值。
 - 设置面板保持不透明并沿用当前配色，不受透明度和模糊度影响。
 - 工作台面板（代码与文档预览、文件、终端、浏览器）保持不透明，不受透明度和模糊度影响。

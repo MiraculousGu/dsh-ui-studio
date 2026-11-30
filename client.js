@@ -194,7 +194,7 @@ body.ui-studio-glass [data-changes-hover-preview] {
       accentPicker: 'Accent color picker',
       accentHex: 'Accent hex value',
       glass: 'Glass & background',
-      glassHint: 'A blurred backdrop shows through translucent surfaces. The settings panel, workbench panes, and transcript reading cards stay opaque, so content remains readable.',
+      glassHint: 'A blurred backdrop shows through translucent surfaces. Menus and popovers, the settings panel, workbench panes, and transcript reading cards stay opaque, so content remains readable.',
       transparency: 'Transparency',
       transparencyHint: 'How much of the backdrop shows through app surfaces. 0% is opaque.',
       blur: 'Blur',
@@ -264,7 +264,7 @@ body.ui-studio-glass [data-changes-hover-preview] {
       accentPicker: '强调色选择器',
       accentHex: '强调色十六进制值',
       glass: '玻璃与背景',
-      glassHint: '模糊的背景会透过半透明界面显示。设置面板、预览面板与聊天区内的阅读卡片保持不透明，便于阅读。',
+      glassHint: '模糊的背景会透过半透明界面显示。菜单与弹出层、设置面板、预览面板与聊天区内的阅读卡片保持不透明，便于阅读。',
       transparency: '透明度',
       transparencyHint: '界面透出背景的程度；0% 为不透明。',
       blur: '模糊度',
@@ -657,6 +657,20 @@ body.ui-studio-glass [data-changes-hover-preview] {
           light: layer2Light,
           dark: layer2Dark,
         }
+        // Menus and popovers stay opaque: DSH ships them with a translucent
+        // fill plus a 40px backdrop blur, which turns every dropdown and
+        // context menu into a smeared window onto the wallpaper. A palette
+        // menu sits one step above the cards (overlay); for the default
+        // surface the base theme's layer-2 is the closest opaque panel.
+        const menuColor = (mode) => {
+          if (preset !== undefined) return preset[mode].overlay
+          return base['--dsw-alias-bg-layer-2'] || DEFAULT_SURFACES[mode].layer2
+        }
+        const menuLight = menuColor('light')
+        const menuDark = menuColor('dark')
+        tokens['--dsw-menu-surface-fill'] = { light: menuLight, dark: menuDark }
+        tokens['--dsw-specific-menu'] = { light: menuLight, dark: menuDark }
+        tokens['--dsw-menu-backdrop-filter'] = { light: 'none', dark: 'none' }
       }
       if (glass) {
         const backdropBlur = `${blur}px`
