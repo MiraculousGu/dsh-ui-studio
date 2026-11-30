@@ -10,12 +10,24 @@
 
 > The image above is an illustration, not a screenshot. The rendered result depends on the active theme, display, and uploaded background.
 
+## Screenshots
+
+Captured on Linux with the Web profile (DSH `0.2.2-rc.4`) and a demo wallpaper. Palette, accent, transparency, blur, type sizes, and branding are the plugin's own rendering — nothing is retouched.
+
+| Light mode, ocean palette | Dark mode, ocean palette |
+| --- | --- |
+| ![Light mode with a glass sidebar and composer](screenshots/01-main-light.png) | ![Dark mode with a glass sidebar and composer](screenshots/02-main-dark.png) |
+
+| Settings overview | Glass and background controls | Sunset palette |
+| --- | --- | --- |
+| ![UI studio settings overview](screenshots/03-settings-overview.png) | ![Transparency, blur, and background controls](screenshots/04-glass-controls.png) | ![Sunset palette selected](screenshots/05-palette-sunset.png) |
+
 ## Plugin information
 
 | Field | Value |
 | --- | --- |
 | Name | `dsh-ui-studio` (UI studio) |
-| Version | `1.0.0` |
+| Version | `1.1.1` |
 | Author | Tianrun Gu ([@MiraculousGu](https://github.com/MiraculousGu)) |
 | Environment | DeepSeek Harness `0.2.2-rc.3` or newer, tested with the **Desktop** profile (`0.2.2-rc.3`) and a **Web** profile on Linux (`0.2.2-rc.4`); both use the same Web client composition |
 | Features | ① **Glass UI**: translucent app surfaces over a blurred backdrop with a macOS-style default gradient. ② **Transparency** (0–100) and **blur** (0–64 px) as separate sliders. ③ **Background upload**: PNG/JPEG/WebP/GIF/AVIF/APNG, MP4, or WebM. ④ **Six surface palettes** with light/dark values. ⑤ **Palette or custom accent**, contrast-adjusted per mode. ⑥ **Body, code, and terminal type sizes** shared with Settings → General → Appearance. ⑦ **Optional branding**: product name and 1–2 character/emoji mark. ⑧ **Profile-backed persistence** and a two-step reset. |
@@ -238,12 +250,24 @@ MIT. See [LICENSE](LICENSE).
 
 > 上图为示意图，不是实际截图。最终效果取决于当前主题、显示设备和上传的背景。
 
+## 截图画廊
+
+在 Linux 的 Web profile（DSH `0.2.2-rc.4`）下用演示壁纸实拍，配色、强调色、透明度、模糊度、字号与品牌标识均为插件真实渲染，未做修饰。
+
+| 浅色 · 海洋 | 深色 · 海洋 |
+| --- | --- |
+| ![浅色模式下的玻璃侧栏与输入区](screenshots/01-main-light.png) | ![深色模式下的玻璃侧栏与输入区](screenshots/02-main-dark.png) |
+
+| 设置页概览 | 玻璃与背景 | 日落配色 |
+| --- | --- | --- |
+| ![界面工作室设置页](screenshots/03-settings-overview.png) | ![透明度、模糊度与背景设置](screenshots/04-glass-controls.png) | ![选择日落配色](screenshots/05-palette-sunset.png) |
+
 ## 插件信息
 
 | 字段 | 值 |
 | --- | --- |
 | 名称 | `dsh-ui-studio`（UI studio / 界面工作室） |
-| 版本 | `1.0.0` |
+| 版本 | `1.1.1` |
 | 作者 | Tianrun Gu（[@MiraculousGu](https://github.com/MiraculousGu)） |
 | 环境 | DeepSeek Harness `0.2.2-rc.3` 及以上，已在 **Desktop** 配置（`0.2.2-rc.3`）和 Linux 上的 **Web** 配置（`0.2.2-rc.4`）中测试；两者使用同一套 Web 客户端 |
 | 功能 | ① **玻璃界面**：半透明界面叠加模糊背景，内置 macOS 风格渐变。② **透明度**（0–100）与**模糊度**（0–64 px）两个独立滑杆。③ **背景上传**：PNG/JPEG/WebP/GIF/AVIF/APNG、MP4、WebM。④ **六套配色**，含浅色/深色值。⑤ **跟随配色或自定义强调色**，按模式调整对比度。⑥ **正文/代码/终端字号**，与“设置 → 通用 → 外观”同步。⑦ **可选品牌**：产品名称和 1–2 个字符/emoji 标记。⑧ **保存在配置中**，支持两步重置。 |
